@@ -1,14 +1,38 @@
-version: "3.8"
-
+name: scappynetworks
 services:
-  scom-app:
-    build: .
-    container_name: scom-grn
+  scappynetworks:
+    image: ${SCAPPYNETWORKS_IMAGE:-scappynetworks:latest}
+    build:
+      context: .
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
+    container_name: scappynetworks
+    init: true
     ports:
-      - "8050:8050"
+      - "${SCAPPYNETWORKS_PORT:-8050}:8050"
+    environment:
+      PORT: "8050"
+      NUMBA_CACHE_DIR: /tmp/numba-cache
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      WEB_WORKERS: ${WEB_WORKERS:-1}
+      WEB_THREADS: ${WEB_THREADS:-4}
+      WEB_TIMEOUT: ${WEB_TIMEOUT:-0}
     volumes:
-      - /data/users/vikash/scom1.x/celloracle_cache:/app/celloracle_cache
-      - /data/users/vikash/scom1.x/data/sc_test1:/app/data/sc_test1
-      - /data/users/vikash/scom1.x/output:/app/output
-      - /data/users/vikash/scom1.x/uploaded_data:/app/uploaded_data
+      - ${DATA_DIR:-./data}:/app/data
+      - ./data_folder:/app/data/sc_test1:ro
+      - ${OUTPUT_DIR:-./output}:/app/output
+      - ${UPLOAD_DIR:-./uploaded_data}:/app/uploaded_data
+      - ${CELLORACLE_CACHE_DIR:-./celloracle_cache}:/app/celloracle_cache
+      - scappynetworks-runtime:/app/runtime
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8050/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
+    stop_grace_period: 30s
+volumes:
+  scappynetworks-runtime:
+    name: scappynetworks-runtime

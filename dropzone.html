@@ -41,7 +41,7 @@
 
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
 
-<form action="/scom/upload" class="dropzone" id="file-dropzone" enctype="multipart/form-data"></form>
+<form action="/scapynetworks/upload" class="dropzone" id="file-dropzone" enctype="multipart/form-data"></form>
 <button type="button" id="uploadBtn">⬆️ Upload All Files</button>
 
 <!-- ✅ Status message and progress bar -->
@@ -52,7 +52,7 @@
   Dropzone.autoDiscover = false;
 
   const dz = new Dropzone("#file-dropzone", {
-    url: "/scom/upload",
+    url: "/scapynetworks/upload",
     paramName: "file",
     uploadMultiple: true,
     parallelUploads: 3,

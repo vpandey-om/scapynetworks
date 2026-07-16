@@ -45,3 +45,10 @@ celloracle_cache/
 .DS_Store
 *.log
 *.csv
+
+.env
+output/
+uploaded_data/
+flask_session/
+__pycache__/
+*.log

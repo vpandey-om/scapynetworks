@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ====== EDIT THESE for search engines ====== -->
+  <title>QSB Lab — Quantitative &amp; Systems Biology</title>
+  <meta name="description" content="The QSB Lab studies biological systems quantitatively — combining computational modeling, multi-omics data and experiments. Interactive tools and research from the group." />
+  <link rel="canonical" href="https://qsblab.in/" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Social / link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QSB Lab — Quantitative &amp; Systems Biology" />
+  <meta property="og:description" content="Computational and systems biology research, and interactive tools, from the QSB Lab." />
+  <meta property="og:url" content="https://qsblab.in/" />
+  <meta name="theme-color" content="#14181d" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --paper:#FBFAF7;
+      --paper-2:#F3F2EC;
+      --ink:#14181D;
+      --muted:#5B6470;
+      --line:#E4E2D8;
+      /* viridis — the colormap of omics heatmaps; this lab's signature thread */
+      --v1:#440154; --v2:#3B528B; --v3:#21908C; --v4:#5DC863; --v5:#FDE725;
+      --accent:#1A7F72;      /* readable teal for links/buttons */
+      --accent-ink:#0E5A50;
+      --viridis:linear-gradient(90deg,var(--v1),var(--v2),var(--v3),var(--v4),var(--v5));
+      --maxw:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--paper); color:var(--ink);
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--accent-ink); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+    .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+    .eyebrow{
+      font-family:"JetBrains Mono",monospace; font-size:12.5px; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--accent-ink);
+    }
+    h1,h2,h3{font-family:"Space Grotesk",sans-serif; font-weight:600; letter-spacing:-.01em; line-height:1.1}
+
+    /* signature spectral thread */
+    .spectral{height:3px; background:var(--viridis); border-radius:2px}
+
+    /* ---- nav ---- */
+    header.nav{position:sticky; top:0; z-index:20; background:rgba(251,250,247,.85);
+      backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+    .nav-in{display:flex; align-items:center; justify-content:space-between; height:60px}
+    .brand{display:flex; align-items:center; gap:10px; font-family:"Space Grotesk"; font-weight:700; font-size:19px; letter-spacing:-.02em; color:var(--ink)}
+    .brand:hover{text-decoration:none}
+    .brand .dot{width:22px; height:22px; border-radius:6px; background:var(--viridis)}
+    nav.links{display:flex; gap:26px}
+    nav.links a{color:var(--muted); font-size:14.5px; font-weight:500}
+    nav.links a:hover{color:var(--ink); text-decoration:none}
+    @media(max-width:640px){nav.links{display:none}}
+
+    /* ---- hero ---- */
+    .hero{position:relative; overflow:hidden; padding:92px 0 76px}
+    .hero::before{content:""; position:absolute; inset:0;
+      background:
+        radial-gradient(60% 90% at 88% 8%, rgba(33,144,140,.14), transparent 60%),
+        radial-gradient(50% 80% at 12% 100%, rgba(68,1,84,.08), transparent 60%);
+      pointer-events:none}
+    .hero h1{font-size:clamp(38px,6vw,64px); margin:.35em 0 .3em; max-width:16ch}
+    .hero p.lede{font-size:clamp(18px,2.3vw,21px); color:var(--muted); max-width:56ch; margin:0 0 30px}
+    .cta{display:flex; gap:14px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px;
+      font-weight:600; font-size:15px; border:1px solid transparent}
+    .btn-primary{background:var(--ink); color:var(--paper)}
+    .btn-primary:hover{background:#000; text-decoration:none}
+    .btn-ghost{border-color:var(--line); color:var(--ink); background:#fff}
+    .btn-ghost:hover{border-color:var(--accent); color:var(--accent-ink); text-decoration:none}
+    .btn .arw{transition:transform .18s ease}
+    .btn:hover .arw{transform:translateX(3px)}
+    .hero .spectral{margin-top:56px; max-width:340px}
+
+    /* ---- generic section ---- */
+    section{padding:74px 0; border-top:1px solid var(--line)}
+    .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:34px}
+    .sec-head h2{font-size:clamp(26px,3.4vw,34px)}
+
+    /* ---- research cards ---- */
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px}
+    .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 24px; position:relative}
+    .card .tick{height:3px; width:40px; background:var(--viridis); border-radius:2px; margin-bottom:18px}
+    .card h3{font-size:19px; margin:0 0 8px}
+    .card p{margin:0; color:var(--muted); font-size:15.5px; line-height:1.55}
+
+    /* ---- tools feature ---- */
+    #tools{background:var(--paper-2)}
+    .tool{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center;
+      background:var(--ink); color:var(--paper); border-radius:18px; padding:40px; overflow:hidden; position:relative}
+    .tool::after{content:""; position:absolute; right:-40px; top:-40px; width:220px; height:220px;
+      background:var(--viridis); filter:blur(60px); opacity:.35}
+    .tool h3{color:#fff; font-size:26px; margin:.2em 0 .5em}
+    .tool p{color:#C7CCD2; margin:0 0 22px; position:relative}
+    .tool .tag{display:inline-block; font-family:"JetBrains Mono",monospace; font-size:12px;
+      letter-spacing:.1em; color:#7FE7D6; border:1px solid rgba(127,231,214,.35); padding:4px 10px; border-radius:999px}
+    .tool .launch{background:#fff; color:var(--ink)}
+    .tool .launch:hover{background:#e9f7f4}
+    .term{font-family:"JetBrains Mono",monospace; font-size:13px; background:#0C0F13; border:1px solid #262c34;
+      border-radius:12px; padding:18px 20px; color:#9aa3ad; line-height:1.9; position:relative}
+    .term .p{color:#5DC863}
+    .term .u{color:#e6e9ee}
+    @media(max-width:720px){.tool{grid-template-columns:1fr; padding:30px} .term{display:none}}
+
+    /* ---- about / people ---- */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:44px}
+    @media(max-width:720px){.about{grid-template-columns:1fr; gap:26px}}
+    .about p{color:var(--muted)}
+    .pi{display:flex; gap:16px; align-items:center; background:#fff; border:1px solid var(--line);
+      border-radius:14px; padding:18px 20px}
+    .pi .av{width:52px; height:52px; border-radius:50%; background:var(--viridis); flex:0 0 auto}
+    .pi .n{font-family:"Space Grotesk"; font-weight:600}
+    .pi .r{font-size:13.5px; color:var(--muted)}
+
+    /* ---- footer ---- */
+    footer{background:var(--ink); color:#C7CCD2; padding:56px 0 40px}
+    footer .spectral{margin-bottom:36px}
+    .foot{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
+    footer a{color:#fff}
+    footer h4{color:#fff; font-family:"Space Grotesk"; margin:0 0 10px; font-size:16px}
+    .foot small{color:#7A828C}
+
+    /* reveal on scroll */
+    .rise{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+    .rise.in{opacity:1; transform:none}
+    @media(prefers-reduced-motion:reduce){.rise{opacity:1; transform:none; transition:none} html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="/"><span class="dot"></span>QSB&nbsp;Lab</a>
+      <nav class="links">
+        <a href="#research">Research</a>
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="https://drakeshpandey.wordpress.com/" target="_blank" rel="noopener">Blog&nbsp;↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="border-top:none">
+    <div class="wrap">
+      <p class="eyebrow rise">Quantitative &amp; Systems Biology</p>
+      <!-- EDIT: your one-line thesis -->
+      <h1 class="rise">Reading biology as a system — with data, models, and code.</h1>
+      <p class="lede rise">
+        We combine computational modeling and multi-omics data to understand how molecular
+        networks give rise to phenotype. Open tools, reproducible pipelines, and research
+        you can explore directly in the browser.
+      </p>
+      <div class="cta rise">
+        <a class="btn btn-primary" href="/scapynetworks/">Explore the tool <span class="arw">→</span></a>
+        <a class="btn btn-ghost" href="https://drakeshpandey.wordpress.com/" target="_blank" rel="noopener">Read the blog</a>
+      </div>
+      <div class="spectral rise"></div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="eyebrow">01 — What we do</span>
+        <h2>Research themes</h2>
+      </div>
+      <!-- EDIT each card title + one sentence. These are placeholders. -->
+      <div class="grid">
+        <div class="card rise"><div class="tick"></div>
+          <h3>Systems modeling</h3>
+          <p>Mechanistic and genome-scale models that connect molecular parts to whole-system behavior.</p>
+        </div>
+        <div class="card rise"><div class="tick"></div>
+          <h3>Multi-omics integration</h3>
+          <p>Bringing transcriptomic, metabolic and single-cell layers into one coherent picture.</p>
+        </div>
+        <div class="card rise"><div class="tick"></div>
+          <h3>Computational methods</h3>
+          <p>Statistical and machine-learning tools for biomarker discovery and inference.</p>
+        </div>
+        <div class="card rise"><div class="tick"></div>
+          <h3>Open, reproducible tools</h3>
+          <p>Interactive apps and pipelines that make our analyses usable by others.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <span class="eyebrow">02 — Try it</span>
+        <h2>Interactive tools</h2>
+      </div>
+      <div class="tool rise">
+        <div>
+          <span class="tag">/scapynetworks</span>
+          <!-- EDIT: real name + description of your Dash app -->
+          <h3>ScapyNetworks — interactive omics explorer</h3>
+          <p>Explore the lab's datasets and analyses live in your browser. Filter, visualize
+             and download results — no installation required.</p>
+          <a class="btn launch" href="/scapynetworks/">Launch app <span class="arw">→</span></a>
+        </div>
+        <div class="term" aria-hidden="true">
+          <div><span class="p">qsblab.in</span>:<span class="u">~</span>$ open /scapynetworks/</div>
+          <div><span class="p">></span> loading dataset ..... <span class="u">ok</span></div>
+          <div><span class="p">></span> building views ...... <span class="u">ok</span></div>
+          <div><span class="p">></span> ready → <span class="u">explore</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="rise">
+        <span class="eyebrow">03 — The group</span>
+        <h2 style="margin:.3em 0 .5em">About the lab</h2>
+        <!-- EDIT: 2–3 sentences. Pull the real text from the blog. -->
+        <p>The QSB Lab is a computational and systems biology group. We build models and
+           analysis tools to make sense of complex biological data, and we work closely
+           with experimental collaborators.</p>
+        <p>For the full story — publications, news and posts — see our
+           <a href="https://drakeshpandey.wordpress.com/" target="_blank" rel="noopener">blog&nbsp;↗</a>.</p>
+      </div>
+      <div class="rise">
+        <div class="pi" style="margin-bottom:14px">
+          <span class="av"></span>
+          <div>
+            <div class="n">Dr. Rakesh Pandey</div>
+            <div class="r">Principal Investigator</div>
+          </div>
+        </div>
+        <div class="pi">
+          <span class="av" style="background:var(--paper-2)"></span>
+          <div>
+            <div class="n">Join us</div>
+            <div class="r">Students &amp; collaborators — get in touch below.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="spectral"></div>
+      <div class="foot">
+        <div>
+          <h4>QSB Lab</h4>
+          <small>Quantitative &amp; Systems Biology</small><br/>
+          <!-- EDIT: institution / city -->
+          <small>India · qsblab.in</small>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <a href="#research">Research</a> ·
+          <a href="/scapynetworks/">Tools</a> ·
+          <a href="https://drakeshpandey.wordpress.com/" target="_blank" rel="noopener">Blog</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <!-- EDIT your email -->
+          <a href="mailto:info@qsblab.in">info@qsblab.in</a><br/>
+          <small id="yr"></small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // current year
+    document.getElementById('yr').textContent = '© ' + new Date().getFullYear() + ' QSB Lab';
+    // scroll reveal
+    const io = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+    document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

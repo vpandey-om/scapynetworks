@@ -34,16 +34,22 @@ logger = logging.getLogger(__name__)
 
 # Create Flask server
 server = Flask(__name__)
-server.secret_key = "123456"
+server.secret_key = os.getenv("SECRET_KEY", "change-me-in-production")
 server.config["SESSION_TYPE"] = "filesystem"
+server.config["SESSION_FILE_DIR"] = os.getenv("SESSION_FILE_DIR", "/app/runtime/sessions")
+os.makedirs(server.config["SESSION_FILE_DIR"], exist_ok=True)
 Session(server)
+
+@server.get("/healthz")
+def healthcheck():
+    return jsonify({"status": "ok"}), 200
 
 UPLOAD_FOLDER = "uploaded_data"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 logger.info("🚀 Flask/Dash app started.")
 
 # Flask route for file upload
-@server.route("/scom/upload", methods=["POST"])
+@server.route("/scapynetworks/upload", methods=["POST"])
 def upload_files():
     try:
         all_files = [file for key, file in request.files.items() if key.startswith("file[")]
@@ -71,7 +77,7 @@ app = dash.Dash(
     __name__,
     server=server,
     external_stylesheets=[dbc.themes.FLATLY], # FLATLY gives it a super clean, modern font/color palette
-    url_base_pathname='/scom/',
+    url_base_pathname='/scapynetworks/',
     suppress_callback_exceptions=True
 )
 app.title = "Survom - Single-Cell Analysis"
@@ -143,10 +149,10 @@ def register_all_callbacks(app):
     register_single_cell_callbacks(app)
     register_grn_callbacks(app)
 
+register_all_callbacks(app)
+
 # Trigger cleanup threads on startup
 if __name__ == "__main__":
-    register_all_callbacks(app)
-
     threading.Thread(target=cleanup_folders, kwargs={
         "base_folder": "uploaded_data", "interval_minutes": 10, "expiry_minutes": 30
     }, daemon=True).start()
@@ -155,4 +161,9 @@ if __name__ == "__main__":
         "base_folder": "output", "interval_minutes": 10, "expiry_minutes": 30
     }, daemon=True).start()
 
-    app.run(host="0.0.0.0", debug=True, port=8050, use_reloader=False)
+    app.run(
+        host=os.getenv("HOST", "0.0.0.0"),
+        debug=os.getenv("DASH_DEBUG", "false").lower() == "true",
+        port=int(os.getenv("PORT", "8050")),
+        use_reloader=False,
+    )
